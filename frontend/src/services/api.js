@@ -13,7 +13,7 @@ export async function request(path, options = {}) {
   }
   if (response.status === 401) {
     localStorage.removeItem('art-user')
-    if (!location.pathname.startsWith('/login')) location.href = '/login'
+    if (!location.pathname.startsWith('/art/login')) location.href = '/art/login'
   }
   if (!response.ok && !data.message) data.message = `请求失败（${response.status}）`
   return { response, data }

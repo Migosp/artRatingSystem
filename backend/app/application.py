@@ -29,7 +29,6 @@ def create_app() -> FastAPI:
     )
     # 保持数据库中既有 /static/uploads/... 路径继续有效。
     application.mount("/static/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
-    for router in (auth.router, works.router, ratings.router, admin.router,
-                   nav_auth.router, tools.router):
+    for router in (auth.router, works.router, ratings.router, admin.router):
         application.include_router(router)
     return application

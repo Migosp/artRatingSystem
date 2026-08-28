@@ -20,7 +20,7 @@ async function submit() {
   submitting.value = false
   if (!data.success) return (error.value = data.message)
   setUser(data.user)
-  router.push(data.user.role === 'admin' ? '/art/admin' : '/art')
+  router.push(data.user.role === 'admin' ? '/admin' : '/')
 }
 </script>
 
